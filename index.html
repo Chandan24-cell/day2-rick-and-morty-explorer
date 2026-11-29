@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore Rick and Morty characters using asynchronous API requests.">
-  <title>Rick & Morty Explorer</title>
+  <meta name="description" content="Explore Rick and Morty characters using asynchronous API requests and polished UI micro-interactions.">
+  <title>Rick &amp; Morty Explorer</title>
   <link rel="preconnect" href="https://rickandmortyapi.com">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -12,11 +12,11 @@
 <body>
   <header class="hero">
     <p class="eyebrow">ASYNC FETCH OPERATIONS · DAY 2</p>
-    <h1>Rick & Morty <span>Explorer</span></h1>
+    <h1>Rick &amp; Morty <span>Explorer</span></h1>
     <p class="intro">Discover characters from across the multiverse.</p>
     <form id="search-form" class="search-bar">
       <input id="search-input" type="search" placeholder="Search a character..." aria-label="Search characters">
-      <button type="submit">Search</button>
+      <button id="search-button" type="submit">Search</button>
     </form>
   </header>
 
@@ -25,12 +25,13 @@
       <p id="result-count" aria-live="polite">Loading characters...</p>
       <button id="load-more" class="secondary-button" type="button" hidden>Load more</button>
     </div>
-    <section id="character-grid" class="character-grid" aria-label="Character results"></section>
-    <div id="message" class="message" role="status" aria-live="polite">
-      <span class="loader"></span>
-      <p>Fetching characters from the API...</p>
-    </div>
+
+    <section id="character-grid" class="character-grid" aria-label="Character results" aria-busy="true"></section>
+
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
   </main>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="false" aria-relevant="additions"></div>
 
   <footer>Data provided by <a href="https://rickandmortyapi.com/" target="_blank" rel="noopener">The Rick and Morty API</a>.</footer>
 </body>
